@@ -50,7 +50,7 @@ python -m http.server 8080
 
 ## Deploy
 
-Auto-deploys from `main` via Vercel whenever this repo updates. Project settings:
+Pushing to `main` does **not** publish: Vercel cancels the Git-triggered builds. Push first so GitHub stays current, then run `vercel deploy --prod` from this folder and check the live pages. Project settings:
 
 - **Framework preset:** Other (static)
 - **Build command:** (leave empty)
@@ -61,7 +61,7 @@ Auto-deploys from `main` via Vercel whenever this repo updates. Project settings
 
 ## Tech
 
-No frameworks, no JavaScript bundling, no build step. Fonts from Google Fonts CDN. All CSS in a single `assets/site.css`. Mobile-first. Breakpoints at 768 and 1024 pixels. Respects `prefers-reduced-motion`.
+No frameworks, no JavaScript bundling, no build step. Fonts are self-hosted in `assets/fonts/` (Montserrat, Inter, Source Serif 4, SIL Open Font Licence). All CSS in a single `assets/site.css`. Mobile-first. Breakpoints at 768 and 1024 pixels. Respects `prefers-reduced-motion`.
 
 ## Still to do before full launch
 
