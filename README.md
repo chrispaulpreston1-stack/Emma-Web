@@ -10,6 +10,8 @@ Static HTML and CSS. No build step. Deployed to Vercel at **[emmahazeldine.co.uk
 | `/about` | `about.html` | Emma's story and full credentials grid |
 | `/what-i-do` | `what-i-do.html` | Seven treatment modalities with evidence notes |
 | `/contact` | `contact.html` | Text/WhatsApp, session details, first-visit steps |
+| `/body-map` | `body-map/index.html` | 3D body: tap where it hurts, then text, WhatsApp, or email it to Emma, or save a PDF |
+| `/app` | `app.html` | How to add the website to a phone or computer like an app |
 | `/mulling/` | `mulling/index.html` | Blog listing |
 | `/mulling/pain-isnt-damage` | `mulling/pain-isnt-damage.html` | Sample article with audio player |
 
@@ -39,6 +41,12 @@ Plus `blog-post-template.md` — the scaffold Emma uses for each new Mulling pos
 └── blog-post-template.md
 ```
 
+## Body map
+
+`body-map/` is one self-contained page: its own script, 3D viewer, PDF maker, and packed model. No library, no build step here, and it stores and sends nothing: the visitor's own phone sends the message.
+
+The anatomy comes from Z-Anatomy, built on BodyParts3D, and has been changed. The model, the viewer code, and pictures made from them are shared under CC BY-SA 4.0: see `body-map/LICENCE.txt`. Emma's name, logo, photographs, and words are not covered by that licence.
+
 ## Preview locally
 
 Open `index.html` in a browser, or serve with:
@@ -67,12 +75,10 @@ No frameworks, no JavaScript bundling, no build step. Fonts are self-hosted in `
 
 - Generate ElevenLabs audio for the first Mulling post (see `audio/README.md`)
 - Write and publish 2–3 more Mulling posts using `blog-post-template.md`
-- Replace the placeholder testimonial on the home page with real quotes
 - Drop in a map embed on the Contact page once NLFitness address is confirmed
 - Proper multi-size favicon (currently using the wave PNG; fine but not pixel-perfect at tiny sizes)
 - Add Plausible analytics snippet in every `<head>`
 - Create the two downloadable launch PDFs (*Client Information Sheet* + *When You Go Home*)
-- Decide on `.co.uk` vs `.com` primary domain — currently `.com` is live; swap planned later
 
 ## Links
 

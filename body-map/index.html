@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Body Map: Show Me Where It Hurts · Emma Hazeldine</title>
+  <meta name="description" content="Turn a 3D body, tap where it hurts, and send it to Emma Hazeldine before your sports massage in Tavistock.">
+  <link rel="preload" href="/assets/fonts/montserrat-latin.311d352d.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin.773c6eeb.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v=14">
+  <link rel="stylesheet" href="/body-map/body-map.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Emma Hazeldine">
+  <meta name="theme-color" content="#14464B">
+
+  <link rel="canonical" href="https://emmahazeldine.co.uk/body-map">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://emmahazeldine.co.uk/body-map">
+  <meta property="og:title" content="Show Me Where It Hurts - Emma Hazeldine">
+  <meta property="og:description" content="Turn a 3D body, tap where it hurts, and send it to Emma Hazeldine before your sports massage in Tavistock.">
+  <meta property="og:image" content="https://emmahazeldine.co.uk/body-map/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A 3D figure in sportswear with a sore shoulder marked, beside a figure showing the muscles of the back">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="Emma Hazeldine">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Show Me Where It Hurts - Emma Hazeldine">
+  <meta name="twitter:description" content="Turn a 3D body, tap where it hurts, and send it to Emma Hazeldine before your sports massage in Tavistock.">
+  <meta name="twitter:image" content="https://emmahazeldine.co.uk/body-map/preview.jpg">
+  <noscript><style>#wait, .bm__side, #form > :not(.urgent), #pic, #msg, .send__how, .send__go ~ * { display: none; }</style></noscript>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="nav__logo" href="/">
+        <img src="/assets/logo-primary-wave-transparent.1bc31e5b.png" alt="Emma Hazeldine" width="280" height="153">
+        <span class="nav__wm">Emma Hazeldine<span class="tag">Specialist Biomechanics &amp; Recovery</span></span>
+      </a>
+      <div class="nav__right">
+        <nav class="nav__links" id="nav-links">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/what-i-do">What I Do</a>
+          <a href="/body-map" class="current" aria-current="page">Body map</a>
+        <a href="/forms">Forms</a>
+        <a href="/mulling">Mulling</a>
+        <a href="/contact">Contact</a>
+        </nav>
+        <a class="nav__cta" href="sms:+447902081951">Text to Book</a>
+        <button class="nav__toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <section class="bm" aria-labelledby="bm-title">
+      <div class="bm__inner">
+
+        <div class="bm__words">
+          <div class="kicker">Body map</div>
+          <h1 id="bm-title">Show me where it hurts.</h1>
+          <p class="bm__lead"><b id="lead">Turn the body, tap the sore spot, and send it to me before we meet.</b> <span>Where it hurts isn't always where it started, but it's where we begin.</span></p>
+          <noscript><p class="bm__note">The 3D body needs JavaScript. You can still text, WhatsApp, or email me with the buttons further down.</p></noscript>
+        </div>
+
+        <div class="bm__stage" id="stage">
+          <img class="bm__poster" id="poster" src="/body-map/data/start.webp" width="900" height="1250" alt="" fetchpriority="high">
+          <canvas class="bm__canvas" id="body" tabindex="0" role="application" aria-label="A 3D body you can turn round and tap. If you can't use it, choose the sore part from Find it by name instead." aria-describedby="keys"></canvas>
+          <p class="sr" id="keys">Arrow keys turn the body. Hold Shift with an arrow key to move the picture. Plus and minus zoom. Enter marks the part in the middle of the picture.</p>
+          <div class="bm__cross" aria-hidden="true"></div>
+          <div class="bm__pins" id="pins" aria-hidden="true"></div>
+          <div class="bm__tip" id="tip" hidden></div>
+
+          <div class="bm__left">
+            <fieldset class="bm__layers bm__glass" id="layers">
+              <legend class="sr">What to show</legend>
+              <label><input type="radio" name="layer" value="skin" checked><span>Body</span></label>
+              <label><input type="radio" name="layer" value="muscles"><span>Muscles</span></label>
+              <label><input type="radio" name="layer" value="ligs"><span>Ligaments</span></label>
+              <label><input type="radio" name="layer" value="bones"><span>Bones</span></label>
+            </fieldset>
+            <fieldset class="bm__who bm__glass" id="who">
+              <legend class="sr">Which figure</legend>
+              <label><input type="radio" name="who" value="1" checked><span>Woman</span></label>
+              <label><input type="radio" name="who" value="0"><span>Man</span></label>
+            </fieldset>
+          </div>
+
+          <div class="bm__views" id="views" role="group" aria-label="Turn and zoom">
+            <button type="button" class="bm__glass" data-view="front">Front</button>
+            <button type="button" class="bm__glass" data-view="back">Back</button>
+            <button type="button" class="bm__glass" data-view="left">Left</button>
+            <button type="button" class="bm__glass" data-view="right">Right</button>
+            <button type="button" class="bm__glass" data-view="above">Above</button>
+            <button type="button" class="bm__glass" data-view="below">Below</button>
+            <button type="button" class="bm__glass" data-view="in" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+            <button type="button" class="bm__glass" data-view="out" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+            <button type="button" class="bm__glass" data-view="spin" aria-label="Start turning"><svg class="stop" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v4.5h-4.5"/></svg></button>
+          </div>
+
+          <div class="bm__foot" id="foot">
+            <div class="bm__lifted bm__glass" id="lifted" hidden><span id="lifted-n"></span><button type="button" id="putback">Put back</button></div>
+            <p class="bm__hint" id="hint">Tap where it hurts. No need to name it.</p>
+          </div>
+
+          <div class="bm__card" id="card" role="group" aria-labelledby="card-name" hidden>
+            <button type="button" class="bm__close" id="card-close" aria-label="Close">&times;</button>
+            <h2><span class="n" id="card-n" aria-hidden="true"></span><span id="card-name"></span></h2>
+            <p class="proper" id="card-proper"></p>
+            <p class="under" id="card-under"></p>
+            <div class="level">
+              <label for="level">How bad is it?</label><output id="level-out" for="level">5 / 10</output>
+              <input type="range" id="level" min="1" max="10" step="1" value="5">
+            </div>
+            <div class="bm__row" id="card-row"></div>
+          </div>
+
+          <div class="bm__wait" id="wait"><span>Getting the body ready</span></div>
+        </div>
+
+        <div class="bm__side">
+          <h2 id="list-title">Your sore spots</h2>
+          <p class="bm__empty" id="empty">Nothing marked yet. Tap the body where it hurts, or find the part by name below.</p>
+          <ul class="bm__list" id="list" aria-labelledby="list-title"></ul>
+          <div id="notes" aria-live="polite"></div>
+          <a class="bm__next" id="next" href="#tell" hidden>Next: tell me about it</a>
+
+          <details class="find bm__glass" id="find">
+            <summary>Find it by name</summary>
+            <div class="find__in">
+              <label class="sr" for="q">Search for a muscle, ligament, bone, or area</label>
+              <input type="search" id="q" enterkeyhint="search" placeholder="Try calf, tennis elbow, or lower back" autocomplete="off">
+              <div class="find__zones" id="zones" role="group" aria-label="Or choose an area"></div>
+              <div class="find__res" id="res"></div>
+            </div>
+          </details>
+        </div>
+
+      </div>
+      <p class="sr" id="say" aria-live="polite"></p>
+    </section>
+
+    <section class="tell" id="tell" aria-labelledby="tell-title">
+      <div class="container tell__grid">
+        <form id="form" autocomplete="off">
+          <h2 id="tell-title">Now tell me a bit about it.</h2>
+          <p>It's mostly taps, and you can skip anything you like. It all goes into one message, and you'll see it before you send it.</p>
+
+          <fieldset>
+            <legend>How did it start?</legend>
+            <div class="chips">
+            <label><input type="checkbox" name="start" value="gradually"><span>Came on gradually</span></label>
+            <label><input type="checkbox" name="start" value="suddenly"><span>Suddenly</span></label>
+            <label><input type="checkbox" name="start" value="after sport or training"><span>Sport or training</span></label>
+            <label><input type="checkbox" name="start" value="after a fall or a knock"><span>A fall or a knock</span></label>
+            <label><input type="checkbox" name="start" value="after lifting something"><span>Lifting something</span></label>
+            <label><input type="checkbox" name="start" value="after sitting or driving"><span>Sitting or driving</span></label>
+            <label><input type="checkbox" name="start" value="woke up with it"><span>Woke up with it</span></label>
+            <label><input type="checkbox" name="start" value="not sure"><span>Not sure</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>How long has it been there?</legend>
+            <div class="chips">
+            <label><input type="radio" name="long" value="a few days"><span>A few days</span></label>
+            <label><input type="radio" name="long" value="a few weeks"><span>A few weeks</span></label>
+            <label><input type="radio" name="long" value="a few months"><span>A few months</span></label>
+            <label><input type="radio" name="long" value="over a year"><span>Over a year</span></label>
+            <label><input type="radio" name="long" value="it keeps coming back"><span>It keeps coming back</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>What does it feel like?</legend>
+            <div class="chips">
+            <label><input type="checkbox" name="feel" value="aching"><span>Aching</span></label>
+            <label><input type="checkbox" name="feel" value="tight"><span>Tight</span></label>
+            <label><input type="checkbox" name="feel" value="stiff"><span>Stiff</span></label>
+            <label><input type="checkbox" name="feel" value="sharp"><span>Sharp</span></label>
+            <label><input type="checkbox" name="feel" value="burning"><span>Burning</span></label>
+            <label><input type="checkbox" name="feel" value="throbbing"><span>Throbbing</span></label>
+            <label><input type="checkbox" name="feel" value="shooting"><span>Shooting</span></label>
+            <label><input type="checkbox" name="feel" value="pins and needles"><span>Pins and needles</span></label>
+            <label><input type="checkbox" name="feel" value="numb"><span>Numb</span></label>
+            <label><input type="checkbox" name="feel" value="weak"><span>Weak</span></label>
+            <label><input type="checkbox" name="feel" value="spreading"><span>Spreads or travels</span></label>
+            <label><input type="checkbox" name="feel" value="coming and going"><span>Comes and goes</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>When is it worst?</legend>
+            <div class="chips">
+            <label><input type="checkbox" name="worst" value="first thing in the morning"><span>First thing in the morning</span></label>
+            <label><input type="checkbox" name="worst" value="after sitting"><span>After sitting</span></label>
+            <label><input type="checkbox" name="worst" value="during exercise"><span>During exercise</span></label>
+            <label><input type="checkbox" name="worst" value="after exercise"><span>After exercise</span></label>
+            <label><input type="checkbox" name="worst" value="at night"><span>At night</span></label>
+            <label><input type="checkbox" name="worst" value="all the time"><span>All the time</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <label class="lab" for="name">Your first name</label>
+            <input type="text" id="name" name="name" maxlength="40" autocomplete="given-name">
+          </fieldset>
+
+          <details class="more" id="add">
+            <summary>Add a bit more, if you like</summary>
+            <div class="more__in">
+              <fieldset>
+                <label class="lab" for="sets">Does anything set it off, or ease it?</label>
+                <textarea id="sets" name="sets" maxlength="400" aria-describedby="sets-h"></textarea>
+                <p class="hint" id="sets-h">A movement, a long drive, a run, a hot bath.</p>
+              </fieldset>
+              <fieldset>
+                <label class="lab" for="goal">What would you like to get back to?</label>
+                <input type="text" id="goal" name="goal" maxlength="160" aria-describedby="goal-h">
+                <p class="hint" id="goal-h">Running, the garden, a full night's sleep.</p>
+              </fieldset>
+              <fieldset>
+                <label class="lab" for="also">Anything else I should know?</label>
+                <textarea id="also" name="also" maxlength="400" aria-describedby="also-h"></textarea>
+                <p class="hint" id="also-h">Old injuries, operations, pregnancy, medicines such as blood thinners, or what a GP or physio has said.</p>
+              </fieldset>
+            </div>
+          </details>
+
+          <div class="urgent" id="urgent" tabindex="-1">
+            <h3>Please don't wait for a massage</h3>
+            <p><strong>Call 999</strong> if:</p>
+            <ul>
+              <li>you have chest pain or tightness that's sudden and doesn't go away, that spreads to your arm, shoulder, neck, jaw, stomach, or back, or that makes you sweaty, sick, light-headed, or breathless</li>
+              <li>your face has dropped on one side, one arm is suddenly too weak or numb to lift and hold up, your speech is slurred, or one side of your body has suddenly gone weak or numb. It could be a stroke, so call even if it has passed</li>
+            </ul>
+            <p><strong>Call 999 or go to A&amp;E</strong> (don't drive yourself) if you have:</p>
+            <ul>
+              <li>back pain or sciatica with numbness round your genitals or bottom, any change in how you pee, poo, or feel during sex, or pain, tingling, weakness, or numbness in both legs</li>
+              <li>back pain that began after a serious accident, or comes with chest pain or sudden trouble breathing</li>
+              <li>hip pain that's very bad after a fall or injury, or that stops you walking or putting weight on that leg</li>
+              <li>an injury where you heard a crack, the part has changed shape or gone numb or tingly, or the skin round it has gone blue, grey, or cold</li>
+              <li>a headache that came on suddenly and is extremely painful, follows a head injury in the last 3 months, or comes with a very high temperature, a stiff neck, bright lights bothering you, a rash that doesn't fade when you press a glass on it, a fit, weakness, numbness, drowsiness, confusion, loss of sight, blurred or double vision, or trouble speaking or walking</li>
+              <li>stomach pain that started suddenly and is severe, or comes with vomiting blood or what looks like ground coffee, black sticky poo, not being able to pee at all, or not being able to poo or fart at all</li>
+            </ul>
+            <p><strong>Call 111 or ask for an urgent GP appointment</strong> if:</p>
+            <ul>
+              <li>chest pain comes and goes, or went away quickly but still worries you</li>
+              <li>a joint is hot and swollen, or suddenly very painful without an injury</li>
+              <li>you've had an injury and it's very painful, badly swollen, or hard to move, or you can't put any weight on it or walk more than a few steps. If it's your hip, call 999 or go to A&amp;E</li>
+              <li>back pain is severe and came on suddenly, or it's getting worse quickly</li>
+              <li>one calf or thigh is throbbing or swollen, or the skin there has changed colour. It could be a blood clot. If you're breathless or have chest pain as well, call 999</li>
+              <li>you have a headache with any other eye or vision trouble, being sick, a sore temple or scalp, or jaw pain when you eat, or a headache that coughing, bending, or exercise brings on or makes worse</li>
+              <li>stomach pain is getting worse, or has moved to your lower right side</li>
+              <li>you're pregnant, have stomach pain, and don't need 999. Try your maternity unit before 111</li>
+              <li>you feel feverish or unwell with the pain</li>
+            </ul>
+            <p>The NHS explains <a href="https://www.nhs.uk/conditions/back-pain/" rel="noopener">back pain</a>, <a href="https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/" rel="noopener">blood clots</a>, <a href="https://www.nhs.uk/symptoms/chest-pain/" rel="noopener">chest pain</a>, <a href="https://www.nhs.uk/symptoms/headaches/" rel="noopener">headaches</a>, <a href="https://www.nhs.uk/symptoms/stomach-ache/" rel="noopener">stomach pain</a>, <a href="https://www.nhs.uk/conditions/stroke/symptoms/" rel="noopener">strokes</a>, and <a href="https://www.nhs.uk/symptoms/hip-pain/" rel="noopener">hip pain</a>.</p>
+          </div>
+        </form>
+
+        <aside class="send" aria-labelledby="send-title">
+          <h2 id="send-title">Your message to me</h2>
+          <canvas class="send__pic" id="pic" width="1200" height="1000" role="img" aria-label="Front and back of the body with your sore spots numbered"></canvas>
+          <div class="send__msg" id="msg" tabindex="0" role="group" aria-label="The message, ready to send"></div>
+          <p class="send__first"><a href="#urgent">Chest pain, a dropped face, a sudden bad headache, numb or weak legs, a swollen calf, or a bad injury? Please read this first.</a></p>
+          <p class="send__how">These open with your words ready. You still press send there.</p>
+          <div class="send__go">
+            <a class="big" id="wa" href="https://wa.me/447902081951" target="_blank" rel="noopener">Send on WhatsApp</a>
+            <a class="big alt" id="mail" href="mailto:biomechanicsandrecovery@outlook.com">Email it to me</a>
+            <a class="wide" id="sms" href="sms:+447902081951">Send as a text</a>
+          </div>
+          <p class="send__small" id="long" hidden></p>
+          <p class="send__how">The picture doesn't go with those, but it's in the PDF. <span id="pic-help">Download it, then attach it to your message.</span></p>
+          <div class="send__go">
+            <button type="button" class="wide" id="share" hidden>Share the PDF and message</button>
+            <button type="button" id="pdf">Download a PDF</button>
+            <button type="button" id="save">Save the picture</button>
+            <button type="button" id="copy">Copy the message</button>
+            <button type="button" id="clear">Start again</button>
+          </div>
+          <p class="send__small"><span id="share-help" hidden>Share lets you choose an app, then who to send it to, so save my number in your contacts first. Some apps send only the PDF or only the words, so check both are there before you send. </span>If no email app opens, copy the message and send it to biomechanicsandrecovery<wbr>@outlook.com.</p>
+          <p class="send__small">This website doesn't keep or send anything you put here. The WhatsApp button hands your words to WhatsApp, which belongs to Meta, as soon as you tap it. A text or an email opens in your own app, and the PDF is made on your own device. Nothing reaches me until you press send.</p>
+          <p class="send__small">The map helps me see where to start. It doesn't diagnose anything.</p>
+        </aside>
+      </div>
+
+      <div class="container">
+        <p class="bm__credit">Anatomy from <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy" rel="noopener">Z-Anatomy, the libre 3D atlas of anatomy</a>, under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>, built on <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" rel="noopener">BodyParts3D</a>, © The Database Center for Life Science licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC Attribution 4.0 International</a>. The model has been changed: simpler surfaces, everyday names, clothing, and a woman's figure reshaped from a man's. The changed model, its viewer, and pictures made from it are shared under CC BY-SA 4.0 too. It's a guide for pointing at where it hurts, and real bodies vary.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <strong>Emma Hazeldine</strong>
+        <span class="tag">Specialist Biomechanics &amp; Recovery</span>
+        <p>Sports massage and clinical therapy in Tavistock, West Devon.</p>
+        <p>NLFitness, Units 1A &amp; 1B, Westbridge Industrial Estate, Tavistock, PL19 8DE</p>
+      </div>
+      <div>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/what-i-do">What I Do</a></li>
+          <li><a href="/body-map">Body map</a></li>
+          <li><a href="/forms">Forms</a></li>
+          <li><a href="/mulling">Mulling</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/app">Keep me on your phone</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Get in touch</h2>
+        <ul>
+          <li><a href="sms:+447902081951">Text · 07902 081 951</a></li>
+          <li><a href="https://wa.me/447902081951">WhatsApp</a></li>
+          <li><a href="mailto:biomechanicsandrecovery@outlook.com">biomechanicsandrecovery<wbr>@outlook.com</a></li>
+          <li><a href="https://nlfitness.co.uk" rel="noopener">NLFitness Tavistock</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Emma Hazeldine</span>
+      <span>Tavistock, West Devon</span>
+      <span>Photography by Pat Kinsella</span>
+    </div>
+  </footer>
+
+  <script src="/body-map/start.js" defer></script>
+  <script src="/assets/site.js?v=3" defer></script>
+  <script src="/body-map/body3d.js" defer></script>
+  <script src="/body-map/report.js" defer></script>
+  <script src="/body-map/body-map.js" defer></script>
+</body>
+</html>

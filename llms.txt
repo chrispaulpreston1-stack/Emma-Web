@@ -15,6 +15,7 @@ Emma Hazeldine is a sports massage therapist and clinician based at NLFitness Ta
 - [Home](/): what Emma does and who she serves
 - [About Emma](/about): the route from twenty years in academic research into hands-on clinical work, full credentials grid
 - [What I Do](/what-i-do): seven treatment modalities with plain-English explanations and evidence citations
+- [Body map](/body-map): turn a 3D body, tap where it hurts, and send it to Emma by text, WhatsApp, or email before a session. It is not a diagnosis, and the site keeps nothing
 - [Forms](/forms): client intake and consent forms (currently placeholder; fillable PDFs in preparation)
 - [Contact & Book](/contact): text/WhatsApp, prices, the Tavistock clinic with a map, first-visit walkthrough
 

@@ -1,0 +1,11 @@
+The 3D body map on emmahazeldine.co.uk
+
+The anatomy comes from Z-Anatomy (https://www.z-anatomy.com), shared under CC BY-SA 4.0, which is built on
+BodyParts3D, (c) The Database Center for Life Science, licensed under CC Attribution 4.0 International.
+
+It has been changed: the surfaces were thinned and repacked, plain-English names and muscle fibre directions were
+added, the outer figure was reshaped and dressed in sportswear, and a woman's figure was made from the man's.
+
+The changed model, the viewer code in this folder, and pictures made from them are shared under
+CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+Emma Hazeldine's name, logo, photographs, and words are not covered by that licence.

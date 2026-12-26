@@ -215,6 +215,10 @@ main:focus { outline: none; }
   .nav__links { gap: 1.1rem; }
   .nav__wm .tag { display: none; }
 }
+/* Seven names in the menu: a little closer together, and at the narrowest widths the wave carries the name by itself. */
+@media (min-width: 960px) and (max-width: 1100px) { .nav__wm { display: none; } }
+@media (min-width: 1181px) { .nav__links { gap: 1.25rem; } .nav__wm .tag { letter-spacing: 0.15em; } }
+@media (min-width: 1181px) and (max-width: 1199px) { .nav__wm .tag { display: none; } }
 .nav__links a {
   font-family: var(--font-display);
   font-size: 0.75rem;
@@ -247,6 +251,9 @@ main:focus { outline: none; }
     gap: 0;
     align-items: stretch;
     z-index: 49;
+    max-height: calc(100vh - 100%);
+    max-height: calc(100dvh - 100%);
+    overflow-y: auto;
   }
   .nav__links.is-open a {
     padding: 0.9rem 0.25rem;
